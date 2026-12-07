@@ -6,7 +6,7 @@ from app.schemas import BriefAnalysis
 
 load_dotenv()
 
-client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+client = genai.Client(api_key=os.getenv("AQ.Ab8RN6J6PH2yHC8OqsZCb1i209nGPOuu0OWK3Fme5WIw2B9Ilw"))
 
 # Automatic fallback list: if one Gemini model is busy, it switches to the next
 MODELS = [
