@@ -1,18 +1,30 @@
 from pydantic import BaseModel, Field
 from typing import List, Literal
 
+SupportedLanguage = Literal[
+    "English",
+    "Hindi",
+    "Tamil",
+    "Telugu",
+    "Bengali",
+    "Malayalam",
+    "Spanish",
+    "French",
+    "German",
+]
+
 
 # --- Input Models (What Frontend sends to Backend) ---
 
 class AnalyzeRequest(BaseModel):
     request_text: str = Field(..., min_length=3, max_length=5000)
-    language: Literal["English", "Hindi", "Tamil"] = "English"
+    language: SupportedLanguage = "English"
 
 
 class RefineRequest(BaseModel):
     session_id: str
     additional_info: str = Field(..., min_length=2, max_length=3000)
-    language: Literal["English", "Hindi", "Tamil"] = "English"
+    language: SupportedLanguage = "English"
 
 
 # --- Output Models (What Gemini & Backend return) ---
