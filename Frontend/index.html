@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BriefReady – Client requests to clear project briefs</title>
-<script>if(window.opener&&/[#&](access_token|code|error)=/.test(location.hash)){try{window.opener.postMessage({brOAuth:location.hash},location.origin)}catch(e){}window.close()}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Serif+4:wght@400;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 <style>
@@ -273,7 +272,18 @@ body:not(.lg) .needs-auth{display:none}
 .phead{display:flex;gap:18px;align-items:center}.phead h3{margin:0}.phead p{margin:0}
 .pmeta{color:var(--mute);font-size:14px}
 .avl{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;color:#fff;font:800 26px var(--script);flex:none}
-.sws{display:flex;gap:10px;margin-top:8px}.sw2{width:30px;height:30px;border-radius:50%;padding:0;border:2px solid var(--bg);box-shadow:0 0 0 1.5px var(--line)}.sw2.on{box-shadow:0 0 0 2.5px var(--ink)}
+#npr{border:0;padding:0;border-radius:50%}
+#navAvatar{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;font:700 14px var(--sans);color:white}
+#npr:is(.on,:hover){outline:2px solid var(--pri);outline-offset:3px}
+.pbox .setting{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.pbox .setting>div,.phead>div{min-width:0;overflow-wrap:anywhere}
+.pbox .setting button{flex:none;padding:8px 18px}
+.pbox .setting p{margin-top:4px;font-size:15px}
+.pbox form.editor{margin-top:16px}
+.pbox .sw2{flex:none}
+@media(max-width:680px){body.lg nav .w{gap:6px}body.lg .nl{gap:10px;font-size:14px}.pbox>div{padding:18px 16px}}
+@media(max-width:530px){body.lg nav .w{padding:0 8px}body.lg nav .logo{font-size:4vw}body.lg .nl{gap:1.3vw;font-size:3vw}#navAvatar{width:30px;height:30px;font-size:12px}}
+.sws{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.sw2{width:30px;height:30px;border-radius:50%;padding:0;border:2px solid var(--bg);box-shadow:0 0 0 1.5px var(--line)}.sw2.on{box-shadow:0 0 0 2.5px var(--ink)}
 .row3{display:flex;gap:10px;margin:12px 0 18px}.dz{border-top:1.5px dashed var(--line);padding-top:16px}
 .dng{background:var(--rm);border-color:var(--rm);color:#fff}
 .htools{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 22px}
@@ -409,7 +419,7 @@ nav a.l{transition:border-color .3s var(--ease),color .3s var(--ease)}
 <div id="pb"></div>
 <nav><div class="w">
   <a class="logo" href="#home"><span>Brief<b>Ready</b></span></a>
-  <div class="nl"><a class="l" id="nh" href="#home">Home</a><a class="l" id="nt" href="#try">BriefChat</a><a class="l needs-auth" id="nhi" href="#history">History</a><a class="l needs-auth" id="ntk" href="#tasks">Tasks</a><a class="l needs-auth" id="npr" href="#profile">Profile</a><a class="l guest-only" id="nlg" href="#login">Log in</a>
+  <div class="nl"><a class="l" id="nh" href="#home">Home</a><a class="l" id="nt" href="#try">BriefChat</a><a class="l needs-auth" id="nhi" href="#history">History</a><a class="l needs-auth" id="ntk" href="#tasks">Tasks</a><a class="l needs-auth" id="npr" href="#profile" aria-label="Account settings" title="Account settings"><span id="navAvatar" aria-hidden="true"></span></a><a class="l guest-only" id="nlg" href="#login">Log in</a>
   <label class="sw" title="Light / dark mode"><input type="checkbox" id="theme" aria-label="Dark mode"><span></span></label></div>
 </div></nav>
 
@@ -507,6 +517,11 @@ nav a.l{transition:border-color .3s var(--ease),color .3s var(--ease)}
       <a class="btn p" href="#try">Try BriefChat</a>
     </div>
   </section></div>
+
+  <footer><div class="w" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+    <span>&copy; 2026 BriefReady. All rights reserved.</span>
+    <a class="lnk" href="privacy.html">Privacy Policy</a>
+  </div></footer>
 </div>
 
 <div id="try" class="hide">
@@ -545,8 +560,6 @@ nav a.l{transition:border-color .3s var(--ease),color .3s var(--ease)}
     <p class="asub" id="asub"></p>
     <div id="achoose">
       <button class="soc" id="sgoogle" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1A11 11 0 0 0 2.18 7.06l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/></svg>Continue with Google</button>
-      <button class="soc" id="sms" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#F25022"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#FFB900"/></svg>Continue with Microsoft</button>
-      <button class="soc" id="sfb" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M24 12a12 12 0 1 0-13.9 11.85v-8.38H7.08V12h3.02V9.36c0-3 1.79-4.67 4.53-4.67 1.31 0 2.69.23 2.69.23v2.95h-1.51c-1.49 0-1.96.93-1.96 1.87V12h3.33l-.53 3.47h-2.8v8.38A12 12 0 0 0 24 12z"/></svg>Continue with Facebook</button>
       <div class="or">or</div>
       <button class="p wide" id="cslogin" type="button">Log in with email</button>
       <button class="wide" id="cssign" type="button" style="margin-top:10px">Create a new account</button>
@@ -566,41 +579,50 @@ nav a.l{transition:border-color .3s var(--ease),color .3s var(--ease)}
 </div>
 
 <div id="prof" class="pg hide"><div class="w pgw">
-  <h2 class="pgh">Your profile</h2>
+  <h2 class="pgh">Account settings</h2>
   <div class="box pbox">
     <div>
       <div class="phead"><span class="avl" id="pav"></span><div><h3 id="pname"></h3><p id="pmail"></p><p class="pmeta" id="pmeta"></p></div></div>
     </div>
     <div>
-      <form id="pf" novalidate>
-        <label class="f">Full name<input id="pn" type="text" maxlength="60" autocomplete="name"></label>
-        <label class="f">Email<input id="pe" type="email" autocomplete="email"></label>
-        <label class="f">Preferred language<select id="pl"></select></label>
-        <div class="f">Avatar colour<div class="sws" id="psw"></div></div>
-        <div id="pm1" class="fm hide" role="status"></div>
-        <button class="p" type="submit">Save changes</button>
-      </form>
+      <div class="setting"><div><strong>Name</strong><p id="value-pn"></p></div>
+      <button type="button" data-edit="pn" aria-label="Edit name" aria-expanded="false" aria-controls="edit-pn">Edit</button></div>
+      <form id="edit-pn" class="editor hide" novalidate><label class="f">Full name<input id="pn" type="text" maxlength="60" autocomplete="name"></label><div id="msg-pn" class="fm hide" role="status"></div><button type="submit" class="p">Save changes</button> <button type="button" data-cancel>Cancel</button></form>
+    </div>
+    <div>
+      <div class="setting"><div><strong>Email address</strong><p id="value-pe"></p></div>
+      <button type="button" data-edit="pe" aria-label="Edit email address" aria-expanded="false" aria-controls="edit-pe">Edit</button></div>
+      <form id="edit-pe" class="editor hide" novalidate><label class="f">Email<input id="pe" type="email" autocomplete="email"></label><div id="msg-pe" class="fm hide" role="status"></div><button type="submit" class="p">Save changes</button> <button type="button" data-cancel>Cancel</button></form>
+    </div>
+    <div>
+      <div class="setting"><div><strong>Preferred language</strong><p id="value-pl"></p></div>
+      <button type="button" data-edit="pl" aria-label="Edit preferred language" aria-expanded="false" aria-controls="edit-pl">Edit</button></div>
+      <form id="edit-pl" class="editor hide" novalidate><label class="f">Preferred language<select id="pl"></select></label><div id="msg-pl" class="fm hide" role="status"></div><button type="submit" class="p">Save changes</button> <button type="button" data-cancel>Cancel</button></form>
+    </div>
+    <div>
+      <div class="setting"><div><strong>Icon colour</strong><p id="value-psw">Choose a colour for your initials.</p></div>
+      <button type="button" data-edit="psw" aria-label="Edit icon colour" aria-expanded="false" aria-controls="edit-psw">Edit</button></div>
+      <form id="edit-psw" class="editor hide" novalidate><div class="f">Avatar colour<div class="sws" id="psw"></div></div><div id="msg-psw" class="fm hide" role="status"></div><button type="submit" class="p">Save changes</button> <button type="button" data-cancel>Cancel</button></form>
     </div>
     <div id="pwbox">
-      <h3>Change password</h3>
-      <form id="pf2" novalidate>
+      <div class="setting"><div><strong>Password</strong><p id="value-po">••••••••</p></div>
+      <button type="button" data-edit="po" aria-label="Edit password" aria-expanded="false" aria-controls="pf2">Edit</button></div>
+      <form id="pf2" class="editor hide" novalidate>
         <label class="f">Current password<input id="po" type="password" autocomplete="current-password"></label>
         <label class="f">New password<input id="pnw" type="password" autocomplete="new-password"></label>
         <label class="f">Confirm new password<input id="pnw2" type="password" autocomplete="new-password"></label>
         <div id="pm2" class="fm hide" role="status"></div>
-        <button type="submit">Update password</button>
-      </form>
+        <button type="submit">Update password</button> <button type="button" data-cancel>Cancel</button></form>
     </div>
     <div>
-      <h3>Account</h3>
-      <p class="pmeta">Log out of this browser, or permanently delete your account and all saved briefs.</p>
-      <div class="row3"><button id="plo" type="button">Log out</button></div>
-      <form id="pf3" novalidate class="dz">
+      <div class="setting"><div><strong>Delete account</strong><p id="value-pd">Permanently remove your account and all saved briefs.</p></div>
+      <button type="button" data-edit="pd" aria-label="Edit delete account" aria-expanded="false" aria-controls="pf3">Edit</button></div>
+      <form id="pf3" class="editor hide" novalidate>
         <label class="f"><span id="pdt">Enter your password to delete your account</span><input id="pd" type="password" autocomplete="current-password"></label>
         <div id="pm3" class="fm hide" role="alert"></div>
-        <button type="submit" class="dng">Delete account</button>
-      </form>
+        <button type="submit" class="dng">Delete account</button> <button type="button" data-cancel>Cancel</button></form>
     </div>
+    <div><button id="plo" type="button">Log out</button></div>
   </div>
 </div></div>
 
@@ -928,7 +950,7 @@ document.addEventListener("change", e => {
      Everything is stored in this browser (localStorage). `Store` is the single place to swap for a real backend. */
   const KU = "br_users", KS = "br_session", KB = id => "br_briefs_" + id, KT = id => "br_tasks_" + id;
   const cap = s => s ? s[0].toUpperCase() + s.slice(1) : "";
-  const COLORS = ["#d4202a", "#111111", "#2563eb", "#059669", "#d97706", "#7c3aed"];
+  const COLORS = ["#d4202a", "#111111", "#2563eb", "#059669", "#d97706", "#7c3aed", "#be185d", "#9f1239", "#c2410c", "#854d0e", "#4d7c0f", "#166534", "#0f766e", "#0e7490", "#0369a1", "#1e3a8a", "#4338ca", "#86198f", "#a21caf", "#713f12", "#475569", "#334155", "#704b67", "#6b7280"];
   const PAGES = { "#profile": "prof", "#history": "hist", "#tasks": "tasks" };
   const read = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
   const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
@@ -1012,14 +1034,14 @@ document.addEventListener("change", e => {
 
   /* ---- login / sign up (overlay prompt) ---- */
   /* Paste your OAuth client IDs here to switch on social sign-in. */
-  const SOCIAL = { google: { clientId: "" }, microsoft: { clientId: "", tenant: "common" }, facebook: { appId: "" } };
+  const SOCIAL = { google: { clientId: "1024532857657-pis0hotl1ja04q8k692p8303qrllme6f.apps.googleusercontent.com" } };
   const CTX = {
     "#try": ["Log in to use BriefChat", "BriefChat saves every brief to your account so you can search and reuse them."],
     "#history": ["Log in to see your history", "Your saved briefs live in your account."],
     "#tasks": ["Log in to manage tasks", "Turn briefs into tasks and track them to done."],
-    "#profile": ["Log in to view your profile", "Manage your details and preferences."]
+    "#profile": ["Log in to view account settings", "Manage your details and preferences."]
   };
-  let mode = "choose", returnTo = null, lastFocus = null, savedY = 0, msState = "";
+  let mode = "choose", returnTo = null, lastFocus = null, savedY = 0;
   function setMode(m) {
     mode = m; const ctx = CTX[returnTo];
     $("achoose").classList.toggle("hide", m !== "choose"); $("af").classList.toggle("hide", m === "choose");
@@ -1062,7 +1084,7 @@ document.addEventListener("change", e => {
     btn.disabled = false;
   });
 
-  /* social sign-in: Google (token popup) and Microsoft (implicit popup) */
+  /* social sign-in: Google (token popup) */
   const socErr = t => msg($("smsg"), t);
   async function socialDone(provider, p) {
     try { U = await Store.social({ provider, name: p.name || p.email.split("@")[0], email: p.email }); finishLogin(); } catch (err) { socErr(err.message); }
@@ -1084,79 +1106,65 @@ document.addEventListener("change", e => {
       } }).requestAccessToken();
     } catch (err) { socErr(err.message); }
   };
-  const b64url = buf => b64(buf).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-  let msVer = "";
-  $("sms").onclick = async () => {
-    const c = SOCIAL.microsoft; msg($("smsg"), "");
-    if (!c.clientId) return socErr("Microsoft sign-in isn’t set up yet. Add your Microsoft client ID to SOCIAL.microsoft.clientId in the page script.");
-    if (!(window.crypto && crypto.subtle)) return socErr("Microsoft sign-in needs a secure (https) page.");
-    msState = uid(); msVer = b64url(crypto.getRandomValues(new Uint8Array(48)));
-    const chal = b64url(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(msVer)));
-    const url = "https://login.microsoftonline.com/" + (c.tenant || "common") + "/oauth2/v2.0/authorize?client_id=" + encodeURIComponent(c.clientId) + "&response_type=code&redirect_uri=" + encodeURIComponent(location.origin + location.pathname) + "&response_mode=fragment&scope=" + encodeURIComponent("openid profile email User.Read") + "&state=" + msState + "&code_challenge=" + chal + "&code_challenge_method=S256&prompt=select_account";
-    if (!window.open(url, "br_ms", "width=480,height=640")) socErr("Your browser blocked the sign-in pop-up. Allow pop-ups and try again.");
-  };
-  addEventListener("message", async e => {
-    if (e.origin !== location.origin || !e.data || !e.data.brOAuth) return;
-    const p = new URLSearchParams(String(e.data.brOAuth).replace(/^#/, ""));
-    if (!msState || p.get("state") !== msState) return;
-    if (!p.get("code")) return socErr("Microsoft sign-in was cancelled or failed.");
-    const c = SOCIAL.microsoft;
-    try {
-      const tr = await (await fetch("https://login.microsoftonline.com/" + (c.tenant || "common") + "/oauth2/v2.0/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ client_id: c.clientId, grant_type: "authorization_code", code: p.get("code"), redirect_uri: location.origin + location.pathname, code_verifier: msVer, scope: "openid profile email User.Read" }) })).json();
-      if (!tr.access_token) throw 0;
-      const u = await (await fetch("https://graph.microsoft.com/oidc/userinfo", { headers: { Authorization: "Bearer " + tr.access_token } })).json(); const email = u.email || u.preferred_username; if (!email) throw 0;
-      msState = ""; socialDone("microsoft", { name: u.name, email });
-    } catch (x) { socErr("Couldn’t finish Microsoft sign-in."); }
-  });
-  let fbP = null;
-  function loadFb() {
-    if (window.FB) return Promise.resolve(); if (fbP) return fbP;
-    fbP = new Promise((res, rej) => {
-      window.fbAsyncInit = () => { FB.init({ appId: SOCIAL.facebook.appId, cookie: false, xfbml: false, version: "v19.0" }); res(); };
-      const sc = document.createElement("script"); sc.src = "https://connect.facebook.net/en_US/sdk.js"; sc.async = true; sc.onerror = () => { fbP = null; rej(new Error("Couldn’t load Facebook sign-in. Check your connection.")); }; document.head.appendChild(sc);
-    });
-    return fbP;
-  }
-  $("sfb").onclick = async () => {
-    msg($("smsg"), ""); if (!SOCIAL.facebook.appId) return socErr("Facebook sign-in isn’t set up yet. Add your Facebook app ID to SOCIAL.facebook.appId in the page script.");
-    try {
-      await loadFb();
-      FB.login(r => {
-        if (!r.authResponse) return socErr("Facebook sign-in was cancelled or failed.");
-        FB.api("/me", { fields: "name,email" }, u => { if (!u || !u.email) return socErr("Facebook didn’t share an email address. Allow email access and try again."); socialDone("facebook", u); });
-      }, { scope: "public_profile,email" });
-    } catch (err) { socErr(err.message); }
-  };
-
   /* ---- profile ---- */
   let pc = COLORS[0];
+  function syncAvatar() {
+    $("navAvatar").textContent = U ? initials(U.name) : "";
+    $("navAvatar").style.background = U ? U.color : "";
+  }
+  const editors = [...document.querySelectorAll("#prof [data-edit]")];
   function renderProf() {
+    syncAvatar();
+    editors.forEach(btn => {
+      const form = $(btn.getAttribute("aria-controls"));
+      form.reset(); form.classList.add("hide"); btn.setAttribute("aria-expanded", "false");
+      msg(form.querySelector(".fm"), "");
+    });
+    $("value-pn").textContent = U.name;
+    $("value-pe").textContent = U.email;
     $("pav").textContent = initials(U.name); $("pav").style.background = U.color; $("pname").textContent = U.name; $("pmail").textContent = U.email;
     const n = Store.briefs().length;
     $("pmeta").textContent = "Member since " + new Date(U.created).toLocaleDateString(undefined, { month: "long", year: "numeric" }) + " · " + n + " saved brief" + (n === 1 ? "" : "s") + (U.provider ? " · Signed in with " + cap(U.provider) : "");
     $("pn").value = U.name; $("pe").value = U.email; $("pl").value = U.lang || "en"; pc = U.color;
     $("psw").innerHTML = COLORS.map(c => '<button type="button" class="sw2' + (c === pc ? " on" : "") + '" data-c="' + c + '" style="background:' + c + '" aria-label="Avatar colour ' + c + '"></button>').join("");
-    ["pm1", "pm2", "pm3"].forEach(i => msg($(i), ""));
+    $("value-pl").textContent = $("pl").selectedOptions[0]?.textContent || U.lang;
     const soc = !U.hash; $("pwbox").classList.toggle("hide", soc); $("pdt").textContent = soc ? "Type your email address to delete your account" : "Enter your password to delete your account"; $("pd").type = soc ? "text" : "password";
   }
-  $("psw").addEventListener("click", e => { const b = e.target.closest(".sw2"); if (!b) return; pc = b.dataset.c; $("psw").querySelectorAll(".sw2").forEach(x => x.classList.toggle("on", x === b)); });
-  $("pf").addEventListener("submit", e => {
-    e.preventDefault(); const nm = $("pn").value.trim(), em = $("pe").value.trim().toLowerCase();
-    if (!nm) return msg($("pm1"), "Your name can’t be empty.");
-    if (!/^\S+@\S+\.\S+$/.test(em)) return msg($("pm1"), "Enter a valid email address.");
-    try { U = Store.update({ name: nm, email: em, lang: $("pl").value, color: pc }); renderProf(); msg($("pm1"), "Profile saved.", true); $("lang").value = U.lang; $("lang").dispatchEvent(new Event("change")); }
-    catch (err) { msg($("pm1"), err.message); }
+  editors.forEach(btn => {
+    const key = btn.dataset.edit, form = $(btn.getAttribute("aria-controls"));
+    const cancel = () => { renderProf(); btn.focus(); };
+    btn.onclick = () => {
+      if (!form.classList.contains("hide")) return cancel();
+      renderProf(); form.classList.remove("hide"); btn.setAttribute("aria-expanded", "true");
+      form.querySelector("input,select,.sw2.on,.sw2").focus();
+    };
+    form.querySelector("[data-cancel]").onclick = cancel;
+    form.onkeydown = e => { if (e.key === "Escape") cancel(); };
+    if (!form.id.startsWith("edit-")) return;
+    form.onsubmit = e => {
+      e.preventDefault();
+      if (form.classList.contains("hide")) return;
+      const err = $("msg-" + key), nm = $("pn").value.trim(), em = $("pe").value.trim().toLowerCase();
+      if (key === "pn" && !nm) return msg(err, "Your name can’t be empty.");
+      if (key === "pe" && !/^\S+@\S+\.\S+$/.test(em)) return msg(err, "Enter a valid email address.");
+      try {
+        U = Store.update(({pn:{name:nm}, pe:{email:em}, pl:{lang:$("pl").value}, psw:{color:pc}})[key]);
+        if (key === "pl") { $("lang").value = U.lang; $("lang").dispatchEvent(new Event("change")); }
+        cancel(); toast("Changes saved.");
+      } catch (x) { msg(err, x.message); }
+    };
   });
+  $("psw").addEventListener("click", e => { const b = e.target.closest(".sw2"); if (!b) return; pc = b.dataset.c; $("pav").style.background = pc; $("psw").querySelectorAll(".sw2").forEach(x => x.classList.toggle("on", x === b)); });
   $("pf2").addEventListener("submit", async e => {
-    e.preventDefault(); const o = $("po").value, n = $("pnw").value;
+    e.preventDefault(); if (e.currentTarget.classList.contains("hide")) return; const o = $("po").value, n = $("pnw").value;
     if (!o) return msg($("pm2"), "Enter your current password.");
     if (n.length < 8) return msg($("pm2"), "Your new password needs at least 8 characters.");
     if (n !== $("pnw2").value) return msg($("pm2"), "The new passwords don’t match.");
-    try { await Store.changePassword(o, n); $("pf2").reset(); msg($("pm2"), "Password updated.", true); } catch (err) { msg($("pm2"), err.message); }
+    try { await Store.changePassword(o, n); renderProf(); toast("Password updated."); } catch (err) { msg($("pm2"), err.message); }
   });
   $("plo").onclick = () => { Store.logout(); U = null; $("clear").click(); location.hash = "#home"; };
   $("pf3").addEventListener("submit", async e => {
-    e.preventDefault(); const pw = $("pd").value; if (!pw) return msg($("pm3"), "Enter your password to confirm.");
+    e.preventDefault(); if (e.currentTarget.classList.contains("hide")) return; const pw = $("pd").value; if (!pw) return msg($("pm3"), "Enter your password to confirm.");
     try { await Store.remove(pw); U = null; $("pf3").reset(); $("clear").click(); location.hash = "#home"; toast("Your account was deleted."); } catch (err) { msg($("pm3"), err.message); }
   });
 
@@ -1332,7 +1340,7 @@ document.addEventListener("change", e => {
   /* ---- routing: public home, login prompt for protected pages ---- */
   const PROTECTED = ["#try", "#history", "#tasks", "#profile"];
   function gate() {
-    U = Store.me(); const h = location.hash;
+    U = Store.me(); syncAvatar(); const h = location.hash;
     if (!U && PROTECTED.includes(h)) { returnTo = h; location.replace("#login"); return; }
     if (U && h === "#login") { const to = returnTo || "#home"; returnTo = null; location.replace(to); return; }
     const p = PAGES[h];
