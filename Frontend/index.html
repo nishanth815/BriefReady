@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BriefReady – Client requests to clear project briefs</title>
+<script>if(window.opener&&/[#&](access_token|code|error)=/.test(location.hash)){try{window.opener.postMessage({brOAuth:location.hash},location.origin)}catch(e){}window.close()}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Serif+4:wght@400;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 <style>
@@ -335,6 +336,71 @@ mark{background:var(--sky);color:inherit;border-radius:2px;padding:0 1px}
 .conf i{position:absolute;left:-4px;top:-6px;width:8px;height:12px;border-radius:2px;opacity:0;animation:burst 1.1s cubic-bezier(.2,.7,.3,1) forwards}
 .tprog.glow{animation:tglow .9s ease}
 .tk.hot{animation:hot 1.3s ease}
+
+/* ---- login prompt overlay ---- */
+@keyframes ovin{from{opacity:0}}
+@keyframes cardin{from{opacity:0;transform:translateY(26px) scale(.97)}}
+body:not(.lg) .needs-auth{display:none}body.lg .guest-only{display:none}
+#auth.ov{position:fixed;inset:0;z-index:70;overflow:auto;background:color-mix(in srgb,var(--bg) 70%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:ovin .45s var(--ease) both}
+#auth .authw{min-height:100%;display:grid;place-items:center;padding:28px 16px}
+#auth .authc{position:relative;animation:cardin .7s var(--ease) both}
+.xc{position:absolute;top:14px;right:14px;width:34px;height:34px;padding:0;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-size:13px;line-height:1}
+.soc{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin-bottom:10px;padding:12px 16px}.soc svg{width:20px;height:20px;flex:none}
+.or{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:13px;margin:16px 0}.or::before,.or::after{content:"";flex:1;border-top:1.5px dashed var(--line)}
+.lnkb{border:0;background:none;padding:0;color:var(--pri);font:600 14px var(--sans);text-decoration:underline;text-underline-offset:3px;display:inline}.lnkb:hover{transform:none}
+
+/* ---- task manager, redesigned ---- */
+.pgw.wide2{max-width:900px}
+.thead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:18px}.thead .pgh{margin-bottom:4px}.thead .asub{margin:0}
+.ring{position:relative;width:76px;height:76px;flex:none;border-radius:50%}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:3.5}.ring .rb{stroke:var(--line)}.ring .ra{stroke:var(--pri);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1s var(--ease)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font:700 16px var(--sans)}.ring.glow{animation:tglow .9s ease}
+.tsheet{border:1.5px solid var(--ink);border-radius:14px;background:var(--card);box-shadow:10px 10px 0 var(--sky);padding:4px 26px 12px}
+.tsec{padding:18px 0 6px}.tsec+.tsec{border-top:1.5px dashed var(--line)}
+.sh{display:flex;align-items:center;gap:12px;margin:0 0 6px;font-size:22px}.sh::after{content:"";flex:1;order:3;border-top:1.5px dashed var(--line)}
+.cc{order:2;font:italic 400 17px var(--serif);color:var(--mute)}
+.none{font:italic 16px var(--serif);color:var(--mute);margin:8px 0 14px}
+.tr{display:grid;grid-template-columns:30px 1fr auto;gap:14px;align-items:start;padding:14px 10px;margin:0 -10px;border-radius:10px;transition:background-color .3s var(--ease)}
+.tr:hover{background:color-mix(in srgb,var(--sky) 38%,transparent)}
+.tck{width:26px;height:26px;margin-top:2px;padding:0;border-radius:50%;border:1.5px solid var(--ink);background:var(--bg);display:grid;place-items:center;transition:background .35s var(--ease),border-color .35s var(--ease),transform .35s var(--spring)}
+.tck:hover{transform:scale(1.12)}.tck svg{width:15px;height:15px;fill:none;stroke:var(--on);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .4s var(--ease) .08s}
+.tr.progress .tck{border-color:var(--pri);background:linear-gradient(90deg,var(--pri) 50%,var(--bg) 50%)}
+.tr.done .tck{background:var(--pri);border-color:var(--pri)}.tr.done .tck svg{stroke-dashoffset:0}
+.tm{min-width:0}.tt{font:600 19px/1.3 var(--serif);overflow-wrap:anywhere;transition:color .4s var(--ease)}
+.tr.done .tt{color:var(--mute);text-decoration:line-through;text-decoration-thickness:1.5px}
+.tdesc{margin:4px 0 8px;color:var(--mute);font-size:14.5px;overflow-wrap:anywhere}
+.tmeta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;margin-top:6px}
+.pm{font-weight:700;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+.pm.high{background:linear-gradient(transparent 55%,color-mix(in srgb,var(--rm) 32%,transparent) 55%);padding:0 3px}
+.pm.medium{text-decoration:underline wavy var(--ym);text-decoration-thickness:1.5px;text-underline-offset:4px}
+.pm.low{border:1.5px dashed var(--gm);border-radius:4px;padding:0 6px}
+.dd{color:var(--mute);font-weight:600}.dd.over{color:var(--rm)}
+.sr{color:var(--mute);font:italic 14px var(--serif);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tx{display:flex;gap:14px;align-items:center;white-space:nowrap}
+.stamp{font:700 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border:1.5px dashed currentColor;border-radius:4px;background:transparent;color:var(--mute)}
+.stamp.progress{color:var(--ym)}.stamp.done{color:var(--gi);border-style:solid}
+.lk{border:0;background:none;padding:0;font:600 13px var(--sans);color:var(--mute);text-decoration:underline;text-underline-offset:3px;opacity:0;transition:opacity .3s var(--ease),color .2s}
+.tr:hover .lk,.tr:focus-within .lk{opacity:1}.lk:hover{color:var(--ink);transform:none}
+@keyframes rin{from{opacity:0;transform:translateY(14px)}}
+.tsheet.fresh .tr{animation:rin .8s var(--ease) both;animation-delay:calc(var(--i,0) * 55ms)}
+.tr.hot{animation:hot 1.3s ease}
+@media(max-width:700px){.tr{grid-template-columns:30px 1fr}.tx{grid-column:2;flex-wrap:wrap;margin-top:2px}.lk{opacity:1}.tsheet{padding:2px 16px 10px}}
+@media(hover:none){.lk{opacity:1}}
+
+/* ---- flowier motion ---- */
+:root{--ease:cubic-bezier(.22,.8,.24,1);--spring:cubic-bezier(.34,1.45,.5,1)}
+@keyframes pg{from{opacity:0;transform:translateY(14px)}}
+#home,#try,.pg{animation-duration:.7s;animation-timing-function:var(--ease)}
+button,.btn{transition:transform .4s var(--spring),box-shadow .4s var(--ease),background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.sheet{transition:transform .55s var(--ease),box-shadow .55s var(--ease)}
+.ln>span{animation-duration:1.3s;animation-timing-function:var(--ease)}
+.hero .lead,.hero .ctas,.hero .sheet{animation-duration:1.2s;animation-timing-function:var(--ease)}
+.rv .ob,.rv .box>div,.rv .fl>div{transition:opacity .9s var(--ease) var(--d,0ms),transform .9s var(--ease) var(--d,0ms),background-color .3s}
+.rv h2{transition:clip-path 1.1s var(--ease) .1s,transform 1.1s var(--ease) .1s}
+.u-b,.b-b{animation-duration:.6s;animation-timing-function:var(--ease)}
+.hc{animation-duration:.6s;animation-timing-function:var(--ease)}
+nav a.l{transition:border-color .3s var(--ease),color .3s var(--ease)}
+.lnk{transition:text-underline-offset .35s var(--ease)}
 </style>
 </head>
 <body>
@@ -343,7 +409,7 @@ mark{background:var(--sky);color:inherit;border-radius:2px;padding:0 1px}
 <div id="pb"></div>
 <nav><div class="w">
   <a class="logo" href="#home"><span>Brief<b>Ready</b></span></a>
-  <div class="nl"><a class="l needs-auth" id="nh" href="#home">Home</a><a class="l needs-auth" id="nt" href="#try">BriefChat</a><a class="l needs-auth" id="nhi" href="#history">History</a><a class="l needs-auth" id="ntk" href="#tasks">Tasks</a><a class="l needs-auth" id="npr" href="#profile">Profile</a>
+  <div class="nl"><a class="l" id="nh" href="#home">Home</a><a class="l" id="nt" href="#try">BriefChat</a><a class="l needs-auth" id="nhi" href="#history">History</a><a class="l needs-auth" id="ntk" href="#tasks">Tasks</a><a class="l needs-auth" id="npr" href="#profile">Profile</a><a class="l guest-only" id="nlg" href="#login">Log in</a>
   <label class="sw" title="Light / dark mode"><input type="checkbox" id="theme" aria-label="Dark mode"><span></span></label></div>
 </div></nav>
 
@@ -472,18 +538,28 @@ mark{background:var(--sky);color:inherit;border-radius:2px;padding:0 1px}
     </div>
   </div>
 </div>
-<div id="auth" class="pg hide">
+<div id="auth" class="ov hide" role="dialog" aria-modal="true" aria-labelledby="atitle">
   <div class="authw"><div class="authc">
-    <h2 id="atitle">Welcome back</h2>
-    <p class="asub" id="asub">Log in to see your saved project briefs.</p>
-    <div class="tabs"><button class="tab on" id="tlogin" type="button">Log in</button><button class="tab" id="tsign" type="button">Create account</button></div>
-    <form id="af" novalidate>
+    <button class="xc" id="aclose" type="button" aria-label="Close">✕</button>
+    <h2 id="atitle">Log in to BriefReady</h2>
+    <p class="asub" id="asub"></p>
+    <div id="achoose">
+      <button class="soc" id="sgoogle" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1A11 11 0 0 0 2.18 7.06l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/></svg>Continue with Google</button>
+      <button class="soc" id="sms" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#F25022"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#FFB900"/></svg>Continue with Microsoft</button>
+      <button class="soc" id="sfb" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M24 12a12 12 0 1 0-13.9 11.85v-8.38H7.08V12h3.02V9.36c0-3 1.79-4.67 4.53-4.67 1.31 0 2.69.23 2.69.23v2.95h-1.51c-1.49 0-1.96.93-1.96 1.87V12h3.33l-.53 3.47h-2.8v8.38A12 12 0 0 0 24 12z"/></svg>Continue with Facebook</button>
+      <div class="or">or</div>
+      <button class="p wide" id="cslogin" type="button">Log in with email</button>
+      <button class="wide" id="cssign" type="button" style="margin-top:10px">Create a new account</button>
+      <div id="smsg" class="fm hide" role="alert" style="margin:14px 0 0"></div>
+    </div>
+    <form id="af" class="hide" novalidate>
       <label class="f su hide">Full name<input id="an" type="text" autocomplete="name" maxlength="60"></label>
       <label class="f">Email<input id="ae" type="email" autocomplete="email"></label>
       <label class="f">Password<span class="pw"><input id="ap" type="password" autocomplete="current-password"><button type="button" id="ashow">Show</button></span></label>
       <label class="f su hide">Confirm password<input id="ap2" type="password" autocomplete="new-password"></label>
       <div id="aerr" class="fm hide" role="alert"></div>
       <button class="p wide" id="asubmit" type="submit">Log in</button>
+      <p class="note"><button class="lnkb" id="aswitch" type="button"></button> · <button class="lnkb" id="aback" type="button">Back</button></p>
     </form>
     <p class="note">Accounts and history are stored in this browser.</p>
   </div></div>
@@ -505,7 +581,7 @@ mark{background:var(--sky);color:inherit;border-radius:2px;padding:0 1px}
         <button class="p" type="submit">Save changes</button>
       </form>
     </div>
-    <div>
+    <div id="pwbox">
       <h3>Change password</h3>
       <form id="pf2" novalidate>
         <label class="f">Current password<input id="po" type="password" autocomplete="current-password"></label>
@@ -520,7 +596,7 @@ mark{background:var(--sky);color:inherit;border-radius:2px;padding:0 1px}
       <p class="pmeta">Log out of this browser, or permanently delete your account and all saved briefs.</p>
       <div class="row3"><button id="plo" type="button">Log out</button></div>
       <form id="pf3" novalidate class="dz">
-        <label class="f">Enter your password to delete your account<input id="pd" type="password" autocomplete="current-password"></label>
+        <label class="f"><span id="pdt">Enter your password to delete your account</span><input id="pd" type="password" autocomplete="current-password"></label>
         <div id="pm3" class="fm hide" role="alert"></div>
         <button type="submit" class="dng">Delete account</button>
       </form>
@@ -540,9 +616,8 @@ mark{background:var(--sky);color:inherit;border-radius:2px;padding:0 1px}
   <div id="hlist"></div>
 </div></div>
 <div id="tasks" class="pg hide"><div class="w pgw wide2">
-  <h2 class="pgh">Task manager</h2>
-  <p class="asub" id="tcount"></p>
-  <div class="tprog" aria-hidden="true"><i id="tbar"></i></div>
+  <div class="thead"><div><h2 class="pgh">Task manager</h2><p class="asub" id="tcount"></p></div>
+    <div class="ring" id="tring" aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="rb" cx="22" cy="22" r="18"/><circle class="ra" id="tarc" cx="22" cy="22" r="18" pathLength="100"/></svg><span id="tpct">0%</span></div></div>
   <div class="row3"><button class="p" id="tnew" type="button">+ New task</button><button id="tgen" type="button">Create tasks from a brief</button></div>
 
   <section class="tpanel hide" id="tform">
@@ -577,7 +652,7 @@ mark{background:var(--sky);color:inherit;border-radius:2px;padding:0 1px}
     <select id="tp" aria-label="Filter by priority"><option value="">All priorities</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select>
     <select id="to" aria-label="Sort"><option value="due">Soonest deadline</option><option value="pri">Highest priority</option><option value="new">Newest first</option></select>
   </div>
-  <div class="board" id="tboard"></div>
+  <div class="tsheet" id="tboard"></div>
 </div></div>
 <div id="toast" class="toast hide" role="status" aria-live="polite"></div>
 <script>
@@ -623,9 +698,25 @@ function route() {
   const t = location.hash === "#try";
   $("home").classList.toggle("hide", t); $("try").classList.toggle("hide", !t);
   $("nh").classList.toggle("on", !t); $("nt").classList.toggle("on", t);
-  if (!t && location.hash !== "#how") window.scrollTo(0, 0);
+  if (!t && location.hash !== "#how" && location.hash !== "#login") window.scrollTo(0, 0);
 }
 addEventListener("hashchange", route); route();
+
+/* smoothed scroll position: eases toward the real one so scroll-linked motion flows */
+const Smooth = (function () {
+  const st = { y: window.scrollY, subs: [] }, rm = matchMedia("(prefers-reduced-motion:reduce)").matches; let on = false;
+  function frame() {
+    const t = window.scrollY, d = t - st.y;
+    st.y = rm || Math.abs(d) < .05 ? t : st.y + d * .14;
+    st.subs.forEach(f => f());
+    if (st.y !== t) requestAnimationFrame(frame); else on = false;
+  }
+  addEventListener("scroll", () => { if (!on) { on = true; requestAnimationFrame(frame); } }, { passive: true });
+  addEventListener("resize", () => { st.y = window.scrollY; });
+  st.subs.push(() => { const max = Math.max(1, document.documentElement.scrollHeight - innerHeight), pb = document.getElementById("pb"); if (pb) pb.style.transform = "scaleX(" + Math.min(1, st.y / max) + ")"; });
+  return st;
+})();
+
 
 /* chat */
 function addMsg(html, cls) {
@@ -720,7 +811,7 @@ document.addEventListener("change", e => {
   const nav = document.querySelector("nav"), pb = $("pb"); let ly = 0;
   addEventListener("scroll", () => {
     const y = window.scrollY, max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    ly = y; pb.style.transform = "scaleX(" + Math.min(1, y / max) + ")";
+    ly = y;
   }, { passive: true });
 })();
 (function () {
@@ -734,9 +825,10 @@ document.addEventListener("change", e => {
     queued = false;
     if ($("home").classList.contains("hide")) return;
     const vh = innerHeight;
+    const off = window.scrollY - Smooth.y;
     els.forEach(el => {
-      const r = el.getBoundingClientRect();
-      const en = clamp((vh - r.top) / (vh * .38)), ex = clamp(r.bottom / (vh * .32));
+      const r = el.getBoundingClientRect(), rt = r.top + off, rb = r.bottom + off;
+      const en = clamp((vh - rt) / (vh * .38)), ex = clamp(rb / (vh * .32));
       const v = Math.min(en, ex), e = v * v * (3 - 2 * v);
       el.style.opacity = e.toFixed(3);
       el.style.transform = "translate3d(0," + ((1 - en) * 44 - (1 - ex) * 26).toFixed(1) + "px,0) scale(" + (.95 + .05 * e).toFixed(4) + ")";
@@ -745,7 +837,7 @@ document.addEventListener("change", e => {
   }
   const q = () => { if (!queued) { queued = true; requestAnimationFrame(tick); } };
   addEventListener("scroll", q, { passive: true }); addEventListener("resize", q); addEventListener("hashchange", () => setTimeout(q, 60));
-  tick();
+  tick(); Smooth.subs.push(tick);
 })();
 (function () {
   if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
@@ -755,7 +847,7 @@ document.addEventListener("change", e => {
   function apply() {
     queued = false;
     if ($("home").classList.contains("hide")) { nav.style.transform = lg.style.transform = nl.style.transform = "none"; nav.classList.remove("top"); return; }
-    const shift = Math.max(0, N1 - Math.max(0, window.scrollY)), k = shift / N1, e = k * k * (3 - 2 * k);
+    const shift = Math.max(0, N1 - Math.max(0, Smooth.y)), k = shift / N1, e = k * k * (3 - 2 * k);
     nav.style.transform = shift < .5 ? "none" : "translateY(" + shift.toFixed(1) + "px)";
     nav.classList.toggle("top", shift > 8);
     const tx = (innerWidth - W * S) / 2;
@@ -776,7 +868,7 @@ document.addEventListener("change", e => {
   addEventListener("scroll", q, { passive: true });
   addEventListener("resize", measure); addEventListener("hashchange", apply); addEventListener("load", measure);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
-  measure();
+  measure(); Smooth.subs.push(apply);
 })();
 (function () {
   /* Multilingual voice input: speak, text appears in the box, review/edit, then press Analyze */
@@ -835,8 +927,9 @@ document.addEventListener("change", e => {
   /* ===== Accounts, profiles and brief history =====
      Everything is stored in this browser (localStorage). `Store` is the single place to swap for a real backend. */
   const KU = "br_users", KS = "br_session", KB = id => "br_briefs_" + id, KT = id => "br_tasks_" + id;
+  const cap = s => s ? s[0].toUpperCase() + s.slice(1) : "";
   const COLORS = ["#d4202a", "#111111", "#2563eb", "#059669", "#d97706", "#7c3aed"];
-  const PAGES = { "#login": "auth", "#profile": "prof", "#history": "hist", "#tasks": "tasks" };
+  const PAGES = { "#profile": "prof", "#history": "hist", "#tasks": "tasks" };
   const read = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
   const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
   const uid = () => crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
@@ -863,8 +956,15 @@ document.addEventListener("change", e => {
     },
     async login({ email, password }) {
       email = email.trim().toLowerCase(); const u = this.users().find(x => x.email === email);
+      if (u && !u.hash) throw new Error("This account uses " + cap(u.provider) + " sign-in. Use the " + cap(u.provider) + " button instead.");
       if (!u || u.hash !== await hashPw(password, u.salt)) throw new Error("Incorrect email or password.");
       write(KS, u.id); return u;
+    },
+    async social({ provider, name, email }) {
+      email = email.trim().toLowerCase(); const us = this.users(); let u = us.find(x => x.email === email);
+      if (!u) { u = { id: uid(), name: name.trim(), email, provider, salt: "", hash: "", created: Date.now(), lang: "en", color: COLORS[0] }; us.push(u); if (!write(KU, us)) throw new Error("Couldn’t save your account. Your browser may be blocking storage."); }
+      if (!write(KS, u.id)) throw new Error("Couldn’t sign you in. Your browser may be blocking storage.");
+      return u;
     },
     logout() { try { localStorage.removeItem(KS); } catch (e) {} },
     update(patch) {
@@ -881,7 +981,7 @@ document.addEventListener("change", e => {
     },
     async remove(password) {
       const me = this.me();
-      if (me.hash !== await hashPw(password, me.salt)) throw new Error("Incorrect password.");
+      if (me.hash ? me.hash !== await hashPw(password, me.salt) : password.trim().toLowerCase() !== me.email) throw new Error(me.hash ? "Incorrect password." : "That doesn’t match your email address.");
       write(KU, this.users().filter(u => u.id !== me.id));
       try { localStorage.removeItem(KB(me.id)); localStorage.removeItem(KT(me.id)); } catch (e) {}
       this.logout();
@@ -910,17 +1010,42 @@ document.addEventListener("change", e => {
   const langOpts = Object.keys(LANGUAGES).map(k => '<option value="' + k + '">' + LANGUAGES[k].name + "</option>").join("");
   $("pl").innerHTML = langOpts; $("hl").insertAdjacentHTML("beforeend", langOpts);
 
-  /* ---- login / sign up ---- */
-  let mode = "login";
+  /* ---- login / sign up (overlay prompt) ---- */
+  /* Paste your OAuth client IDs here to switch on social sign-in. */
+  const SOCIAL = { google: { clientId: "" }, microsoft: { clientId: "", tenant: "common" }, facebook: { appId: "" } };
+  const CTX = {
+    "#try": ["Log in to use BriefChat", "BriefChat saves every brief to your account so you can search and reuse them."],
+    "#history": ["Log in to see your history", "Your saved briefs live in your account."],
+    "#tasks": ["Log in to manage tasks", "Turn briefs into tasks and track them to done."],
+    "#profile": ["Log in to view your profile", "Manage your details and preferences."]
+  };
+  let mode = "choose", returnTo = null, lastFocus = null, savedY = 0, msState = "";
   function setMode(m) {
-    mode = m; $("tlogin").classList.toggle("on", m === "login"); $("tsign").classList.toggle("on", m === "signup");
+    mode = m; const ctx = CTX[returnTo];
+    $("achoose").classList.toggle("hide", m !== "choose"); $("af").classList.toggle("hide", m === "choose");
     document.querySelectorAll("#af .su").forEach(x => x.classList.toggle("hide", m !== "signup"));
-    $("atitle").textContent = m === "login" ? "Welcome back" : "Create your account";
-    $("asub").textContent = m === "login" ? "Log in to see your saved project briefs." : "Save every brief you generate and search through them later.";
-    $("asubmit").textContent = m === "login" ? "Log in" : "Create account";
-    $("ap").autocomplete = m === "login" ? "current-password" : "new-password"; msg($("aerr"), "");
+    $("atitle").textContent = m === "signup" ? "Create your account" : m === "login" ? "Welcome back" : (ctx ? ctx[0] : "Log in to BriefReady");
+    $("asub").textContent = m === "signup" ? "Save every brief you generate and search through them later." : m === "login" ? "Log in with your email and password." : (ctx ? ctx[1] : "Create an account or log in to save your briefs, tasks and profile.");
+    $("asubmit").textContent = m === "signup" ? "Create account" : "Log in";
+    $("aswitch").textContent = m === "signup" ? "Have an account? Log in" : "New here? Create an account";
+    $("ap").autocomplete = m === "login" ? "current-password" : "new-password"; msg($("aerr"), ""); msg($("smsg"), "");
   }
-  $("tlogin").onclick = () => setMode("login"); $("tsign").onclick = () => setMode("signup");
+  function setAuth(open) {
+    const el = $("auth"), was = !el.classList.contains("hide");
+    el.classList.toggle("hide", !open); document.documentElement.style.overflow = open ? "hidden" : "";
+    if (open && !was) { savedY = window.scrollY; setMode("choose"); lastFocus = document.activeElement; setTimeout(() => $("sgoogle").focus({ preventScroll: true }), 60); if (SOCIAL.google.clientId) loadGis().catch(() => {}); if (SOCIAL.facebook.appId) loadFb().catch(() => {}); }
+    if (!open && was && lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function closeAuth() { returnTo = null; location.hash = "#home"; setTimeout(() => window.scrollTo({ top: savedY, behavior: "instant" }), 0); }
+  function finishLogin() {
+    $("af").reset(); $("clear").click(); $("lang").value = U.lang || "en";
+    const to = returnTo || "#home"; returnTo = null; toast("Welcome, " + U.name.split(" ")[0] + "."); location.hash = to;
+  }
+  $("cslogin").onclick = () => setMode("login"); $("cssign").onclick = () => setMode("signup");
+  $("aswitch").onclick = () => setMode(mode === "signup" ? "login" : "signup"); $("aback").onclick = () => setMode("choose");
+  $("aclose").onclick = closeAuth;
+  $("auth").addEventListener("click", e => { if (e.target === $("auth") || e.target.classList.contains("authw")) closeAuth(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("auth").classList.contains("hide")) closeAuth(); });
   $("ashow").onclick = () => { const p = $("ap"), s = p.type === "password"; p.type = s ? "text" : "password"; $("ashow").textContent = s ? "Hide" : "Show"; };
   $("af").addEventListener("submit", async e => {
     e.preventDefault();
@@ -932,23 +1057,87 @@ document.addEventListener("change", e => {
       if (pw !== $("ap2").value) return msg(er, "The two passwords don’t match.");
     } else if (!pw) return msg(er, "Enter your password.");
     const btn = $("asubmit"); btn.disabled = true; msg(er, "");
-    try {
-      U = mode === "signup" ? await Store.signup({ name: nm, email: em, password: pw }) : await Store.login({ email: em, password: pw });
-      $("af").reset(); $("clear").click(); $("lang").value = U.lang || "en";
-      toast("Welcome, " + U.name.split(" ")[0] + "."); location.hash = "#home";
-    } catch (err) { msg(er, err.message); }
+    try { U = mode === "signup" ? await Store.signup({ name: nm, email: em, password: pw }) : await Store.login({ email: em, password: pw }); finishLogin(); }
+    catch (err) { msg(er, err.message); }
     btn.disabled = false;
   });
+
+  /* social sign-in: Google (token popup) and Microsoft (implicit popup) */
+  const socErr = t => msg($("smsg"), t);
+  async function socialDone(provider, p) {
+    try { U = await Store.social({ provider, name: p.name || p.email.split("@")[0], email: p.email }); finishLogin(); } catch (err) { socErr(err.message); }
+  }
+  let gisP = null;
+  function loadGis() {
+    if (window.google && google.accounts && google.accounts.oauth2) return Promise.resolve(); if (gisP) return gisP;
+    gisP = new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "https://accounts.google.com/gsi/client"; sc.async = true; sc.onload = res; sc.onerror = () => { gisP = null; rej(new Error("Couldn’t load Google sign-in. Check your connection.")); }; document.head.appendChild(sc); });
+    return gisP;
+  }
+  $("sgoogle").onclick = async () => {
+    const id = SOCIAL.google.clientId; msg($("smsg"), "");
+    if (!id) return socErr("Google sign-in isn’t set up yet. Add your Google client ID to SOCIAL.google.clientId in the page script.");
+    try {
+      await loadGis();
+      google.accounts.oauth2.initTokenClient({ client_id: id, scope: "openid email profile", callback: async r => {
+        if (r.error || !r.access_token) return socErr("Google sign-in was cancelled or failed.");
+        try { const u = await (await fetch("https://www.googleapis.com/oauth2/v3/userinfo", { headers: { Authorization: "Bearer " + r.access_token } })).json(); if (!u.email) throw 0; socialDone("google", u); } catch (x) { socErr("Couldn’t read your Google profile."); }
+      } }).requestAccessToken();
+    } catch (err) { socErr(err.message); }
+  };
+  const b64url = buf => b64(buf).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  let msVer = "";
+  $("sms").onclick = async () => {
+    const c = SOCIAL.microsoft; msg($("smsg"), "");
+    if (!c.clientId) return socErr("Microsoft sign-in isn’t set up yet. Add your Microsoft client ID to SOCIAL.microsoft.clientId in the page script.");
+    if (!(window.crypto && crypto.subtle)) return socErr("Microsoft sign-in needs a secure (https) page.");
+    msState = uid(); msVer = b64url(crypto.getRandomValues(new Uint8Array(48)));
+    const chal = b64url(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(msVer)));
+    const url = "https://login.microsoftonline.com/" + (c.tenant || "common") + "/oauth2/v2.0/authorize?client_id=" + encodeURIComponent(c.clientId) + "&response_type=code&redirect_uri=" + encodeURIComponent(location.origin + location.pathname) + "&response_mode=fragment&scope=" + encodeURIComponent("openid profile email User.Read") + "&state=" + msState + "&code_challenge=" + chal + "&code_challenge_method=S256&prompt=select_account";
+    if (!window.open(url, "br_ms", "width=480,height=640")) socErr("Your browser blocked the sign-in pop-up. Allow pop-ups and try again.");
+  };
+  addEventListener("message", async e => {
+    if (e.origin !== location.origin || !e.data || !e.data.brOAuth) return;
+    const p = new URLSearchParams(String(e.data.brOAuth).replace(/^#/, ""));
+    if (!msState || p.get("state") !== msState) return;
+    if (!p.get("code")) return socErr("Microsoft sign-in was cancelled or failed.");
+    const c = SOCIAL.microsoft;
+    try {
+      const tr = await (await fetch("https://login.microsoftonline.com/" + (c.tenant || "common") + "/oauth2/v2.0/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ client_id: c.clientId, grant_type: "authorization_code", code: p.get("code"), redirect_uri: location.origin + location.pathname, code_verifier: msVer, scope: "openid profile email User.Read" }) })).json();
+      if (!tr.access_token) throw 0;
+      const u = await (await fetch("https://graph.microsoft.com/oidc/userinfo", { headers: { Authorization: "Bearer " + tr.access_token } })).json(); const email = u.email || u.preferred_username; if (!email) throw 0;
+      msState = ""; socialDone("microsoft", { name: u.name, email });
+    } catch (x) { socErr("Couldn’t finish Microsoft sign-in."); }
+  });
+  let fbP = null;
+  function loadFb() {
+    if (window.FB) return Promise.resolve(); if (fbP) return fbP;
+    fbP = new Promise((res, rej) => {
+      window.fbAsyncInit = () => { FB.init({ appId: SOCIAL.facebook.appId, cookie: false, xfbml: false, version: "v19.0" }); res(); };
+      const sc = document.createElement("script"); sc.src = "https://connect.facebook.net/en_US/sdk.js"; sc.async = true; sc.onerror = () => { fbP = null; rej(new Error("Couldn’t load Facebook sign-in. Check your connection.")); }; document.head.appendChild(sc);
+    });
+    return fbP;
+  }
+  $("sfb").onclick = async () => {
+    msg($("smsg"), ""); if (!SOCIAL.facebook.appId) return socErr("Facebook sign-in isn’t set up yet. Add your Facebook app ID to SOCIAL.facebook.appId in the page script.");
+    try {
+      await loadFb();
+      FB.login(r => {
+        if (!r.authResponse) return socErr("Facebook sign-in was cancelled or failed.");
+        FB.api("/me", { fields: "name,email" }, u => { if (!u || !u.email) return socErr("Facebook didn’t share an email address. Allow email access and try again."); socialDone("facebook", u); });
+      }, { scope: "public_profile,email" });
+    } catch (err) { socErr(err.message); }
+  };
 
   /* ---- profile ---- */
   let pc = COLORS[0];
   function renderProf() {
     $("pav").textContent = initials(U.name); $("pav").style.background = U.color; $("pname").textContent = U.name; $("pmail").textContent = U.email;
     const n = Store.briefs().length;
-    $("pmeta").textContent = "Member since " + new Date(U.created).toLocaleDateString(undefined, { month: "long", year: "numeric" }) + " · " + n + " saved brief" + (n === 1 ? "" : "s");
+    $("pmeta").textContent = "Member since " + new Date(U.created).toLocaleDateString(undefined, { month: "long", year: "numeric" }) + " · " + n + " saved brief" + (n === 1 ? "" : "s") + (U.provider ? " · Signed in with " + cap(U.provider) : "");
     $("pn").value = U.name; $("pe").value = U.email; $("pl").value = U.lang || "en"; pc = U.color;
     $("psw").innerHTML = COLORS.map(c => '<button type="button" class="sw2' + (c === pc ? " on" : "") + '" data-c="' + c + '" style="background:' + c + '" aria-label="Avatar colour ' + c + '"></button>').join("");
     ["pm1", "pm2", "pm3"].forEach(i => msg($(i), ""));
+    const soc = !U.hash; $("pwbox").classList.toggle("hide", soc); $("pdt").textContent = soc ? "Type your email address to delete your account" : "Enter your password to delete your account"; $("pd").type = soc ? "text" : "password";
   }
   $("psw").addEventListener("click", e => { const b = e.target.closest(".sw2"); if (!b) return; pc = b.dataset.c; $("psw").querySelectorAll(".sw2").forEach(x => x.classList.toggle("on", x === b)); });
   $("pf").addEventListener("submit", e => {
@@ -965,10 +1154,10 @@ document.addEventListener("change", e => {
     if (n !== $("pnw2").value) return msg($("pm2"), "The new passwords don’t match.");
     try { await Store.changePassword(o, n); $("pf2").reset(); msg($("pm2"), "Password updated.", true); } catch (err) { msg($("pm2"), err.message); }
   });
-  $("plo").onclick = () => { Store.logout(); U = null; $("clear").click(); location.hash = "#login"; };
+  $("plo").onclick = () => { Store.logout(); U = null; $("clear").click(); location.hash = "#home"; };
   $("pf3").addEventListener("submit", async e => {
     e.preventDefault(); const pw = $("pd").value; if (!pw) return msg($("pm3"), "Enter your password to confirm.");
-    try { await Store.remove(pw); U = null; $("pf3").reset(); $("clear").click(); location.hash = "#login"; toast("Your account was deleted."); } catch (err) { msg($("pm3"), err.message); }
+    try { await Store.remove(pw); U = null; $("pf3").reset(); $("clear").click(); location.hash = "#home"; toast("Your account was deleted."); } catch (err) { msg($("pm3"), err.message); }
   });
 
   /* ---- history + search ---- */
@@ -1062,21 +1251,22 @@ document.addEventListener("change", e => {
   }
   function openSug(id) { closePanels(); $("tgb").innerHTML = briefOpts() || '<option value="">No saved briefs yet</option>'; if (id) $("tgb").value = id; $("tgd").value = ""; buildSug(); $("tgp").classList.remove("hide"); $("tgp").scrollIntoView({ behavior: "smooth", block: "start" }); }
   function openSuggest(id) { pendingSug = id; if (location.hash === "#tasks") renderTasks(); else location.hash = "#tasks"; }
-  function renderTasks() {
-    const all = Store.tasks(), n = all.length, dn = all.filter(t => t.status === "done").length, ip = all.filter(t => t.status === "progress").length;
-    $("tcount").textContent = n ? n + " task" + (n === 1 ? "" : "s") + " · " + ip + " in progress · " + dn + " completed" : "";
-    $("tbar").style.width = n ? Math.round(dn / n * 100) + "%" : "0%";
+  function renderTasks(animate) {
+    const all = Store.tasks(), n = all.length, dn = all.filter(t => t.status === "done").length, ip = all.filter(t => t.status === "progress").length, pct = n ? Math.round(dn / n * 100) : 0;
+    $("tcount").textContent = n ? n + " task" + (n === 1 ? "" : "s") + " · " + ip + " in progress · " + dn + " completed" : "Nothing to track yet.";
+    $("tarc").style.strokeDashoffset = 100 - pct; $("tpct").textContent = pct + "%";
     const q = $("tq").value.trim().toLowerCase(), fs = $("ts").value, fp = $("tp").value, so = $("to").value, td = todayStr();
     let L = all.filter(t => (!fs || t.status === fs) && (!fp || t.priority === fp) && (!q || (t.title + " " + t.desc + " " + (t.briefTitle || "")).toLowerCase().includes(q)));
-    L.sort((a, b) => so === "pri" ? ORD[a.priority] - ORD[b.priority] || (a.due || "9") .localeCompare(b.due || "9") : so === "new" ? b.created - a.created : (a.due || "9999").localeCompare(b.due || "9999") || ORD[a.priority] - ORD[b.priority]);
-    $("tboard").innerHTML = Object.keys(STA).map(s => {
+    L.sort((a, b) => so === "pri" ? ORD[a.priority] - ORD[b.priority] || (a.due || "9").localeCompare(b.due || "9") : so === "new" ? b.created - a.created : (a.due || "9999").localeCompare(b.due || "9999") || ORD[a.priority] - ORD[b.priority]);
+    const box = $("tboard"); box.classList.toggle("fresh", !!animate); let i = 0;
+    box.innerHTML = Object.keys(STA).map(s => {
       const items = L.filter(t => t.status === s);
-      return '<section class="col"><h3>' + STA[s] + '<span class="cc">' + items.length + "</span></h3>" + (items.map(t => {
+      return '<section class="tsec"><h3 class="sh">' + STA[s] + '<span class="cc">' + items.length + "</span></h3>" + (items.map(t => {
         const over = t.due && t.status !== "done" && t.due < td, dueTxt = t.due ? (t.due === td && t.status !== "done" ? "Due today" : (over ? "Overdue · " : "Due ") + fmtD(t.due)) : "";
-        return '<article class="tk ' + t.priority + (t.status === "done" ? " done" : "") + '" data-id="' + esc(t.id) + '"><div class="tkt">' + esc(t.title) + "</div>" + (t.desc ? '<p class="tkd">' + esc(t.desc) + "</p>" : "") +
-          '<div class="tkm"><span class="pr ' + t.priority + '">' + PRI[t.priority] + "</span>" + (dueTxt ? '<span class="due' + (over ? " over" : "") + '">' + esc(dueTxt) + "</span>" : "") + (t.briefTitle ? '<span class="src">From: ' + esc(t.briefTitle) + "</span>" : "") + "</div>" +
-          '<div class="tka"><select class="tks" aria-label="Status">' + Object.keys(STA).map(k => '<option value="' + k + '"' + (k === t.status ? " selected" : "") + ">" + STA[k] + "</option>").join("") + '</select><button class="te" type="button">Edit</button><button class="td" type="button">Delete</button></div></article>';
-      }).join("") || '<div class="none">No tasks</div>') + "</section>";
+        return '<article class="tr ' + t.status + '" data-id="' + esc(t.id) + '" style="--i:' + Math.min(i++, 12) + '"><button class="tck" type="button" aria-label="' + (t.status === "done" ? "Mark as pending" : "Mark as completed") + '"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.5 3.5L15 7"/></svg></button><div class="tm"><div class="tt">' + esc(t.title) + "</div>" + (t.desc ? '<p class="tdesc">' + esc(t.desc) + "</p>" : "") +
+          '<div class="tmeta"><span class="pm ' + t.priority + '">' + PRI[t.priority] + "</span>" + (dueTxt ? '<span class="dd' + (over ? " over" : "") + '">' + esc(dueTxt) + "</span>" : "") + (t.briefTitle ? '<span class="sr">' + esc(t.briefTitle) + "</span>" : "") + "</div></div>" +
+          '<div class="tx"><button class="stamp ' + t.status + '" type="button" title="Change status">' + STA[t.status] + '</button><button class="lk te" type="button">Edit</button><button class="lk td" type="button">Delete</button></div></article>';
+      }).join("") || '<p class="none">Nothing here yet.</p>') + "</section>";
     }).join("");
     if (pendingSug) { openSug(pendingSug); pendingSug = null; }
   }
@@ -1086,7 +1276,7 @@ document.addEventListener("change", e => {
     const c = document.createElement("div"); c.className = "cele"; c.setAttribute("role", "status");
     c.innerHTML = '<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16"/><path d="M10 18.5l5.5 5.5L26 12.5"/></svg><div><b>Brief complete</b><small>All ' + n + " task" + (n === 1 ? "" : "s") + " for “" + esc(title.slice(0, 50)) + "” are done.</small></div>";
     document.body.appendChild(c); setTimeout(() => c.remove(), 4200);
-    const pg = $("tbar").parentElement; pg.classList.add("glow"); setTimeout(() => pg.classList.remove("glow"), 1000);
+    const pg = $("tring"); pg.classList.add("glow"); setTimeout(() => pg.classList.remove("glow"), 1000);
     if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
     const cf = document.createElement("div"); cf.className = "conf"; cf.setAttribute("aria-hidden", "true");
     const cols = ["var(--pri)", "var(--gm)", "var(--ym)", "var(--ink)", "var(--rm)"];
@@ -1100,7 +1290,7 @@ document.addEventListener("change", e => {
   $("tnew").onclick = () => openForm(null);
   $("tgen").onclick = () => openSug(null);
   $("tfc").onclick = closePanels; $("tgc").onclick = closePanels; $("tgb").addEventListener("change", buildSug);
-  ["tq", "ts", "tp", "to"].forEach(i => $(i).addEventListener(i === "tq" ? "input" : "change", renderTasks));
+  ["tq", "ts", "tp", "to"].forEach(i => $(i).addEventListener(i === "tq" ? "input" : "change", () => renderTasks()));
   $("tf").addEventListener("submit", e => {
     e.preventDefault(); const title = $("tft").value.trim();
     if (!title) return msg($("tfm"), "Give the task a name.");
@@ -1120,41 +1310,47 @@ document.addEventListener("change", e => {
     picks.slice().reverse().forEach(i => { const x = sugList[i], p = $("tgl").querySelector('select[data-i="' + i + '"]').value; all.unshift({ id: uid(), title: x.t, desc: x.d, priority: p, status: "pending", due, created: now, updated: now, briefId: b.id, briefTitle: b.title || b.text }); });
     try { Store.saveTasks(all); toast(picks.length + " task" + (picks.length === 1 ? "" : "s") + " added"); closePanels(); renderTasks(); } catch (err) { toast(err.message); }
   };
-  $("tboard").addEventListener("change", e => {
-    const sel = e.target.closest(".tks"); if (!sel) return; const id = sel.closest(".tk").dataset.id, all = Store.tasks(), t = all.find(x => x.id === id);
-    if (t) {
-      const prev = t.status; t.status = sel.value; t.updated = Date.now(); try { Store.saveTasks(all); } catch (err) { toast(err.message); }
-      const linked = t.briefId ? all.filter(x => x.briefId === t.briefId) : [];
-      renderTasks();
-      if (prev !== "done" && t.status === "done" && linked.length && linked.every(x => x.status === "done")) {
-        const ids = linked.map(x => x.id); document.querySelectorAll("#tboard .tk").forEach(c => { if (ids.includes(c.dataset.id)) c.classList.add("hot"); });
-        celebrate(t.briefTitle || "this brief", linked.length);
-      }
+  function setStatus(id, status) {
+    const all = Store.tasks(), t = all.find(x => x.id === id); if (!t || t.status === status) return;
+    const prev = t.status; t.status = status; t.updated = Date.now();
+    try { Store.saveTasks(all); } catch (err) { toast(err.message); }
+    const linked = t.briefId ? all.filter(x => x.briefId === t.briefId) : [];
+    renderTasks();
+    if (prev !== "done" && status === "done" && linked.length && linked.every(x => x.status === "done")) {
+      const ids = linked.map(x => x.id); document.querySelectorAll("#tboard .tr").forEach(c => { if (ids.includes(c.dataset.id)) c.classList.add("hot"); });
+      celebrate(t.briefTitle || "this brief", linked.length);
     }
-  });
+  }
   $("tboard").addEventListener("click", e => {
-    const card = e.target.closest(".tk"); if (!card) return; const id = card.dataset.id;
-    if (e.target.closest(".te")) { const t = Store.tasks().find(x => x.id === id); if (t) openForm(t); }
+    const row = e.target.closest(".tr"); if (!row) return; const id = row.dataset.id, t = Store.tasks().find(x => x.id === id); if (!t) return;
+    if (e.target.closest(".tck")) { setStatus(id, t.status === "done" ? "pending" : "done"); return; }
+    if (e.target.closest(".stamp")) { setStatus(id, { pending: "progress", progress: "done", done: "pending" }[t.status]); return; }
+    if (e.target.closest(".te")) { openForm(t); return; }
     const del = e.target.closest(".td"); if (del) confirm2(del, () => { Store.saveTasks(Store.tasks().filter(x => x.id !== id)); renderTasks(); });
   });
 
-  /* ---- routing: login gate + extra pages ---- */
+  /* ---- routing: public home, login prompt for protected pages ---- */
+  const PROTECTED = ["#try", "#history", "#tasks", "#profile"];
   function gate() {
     U = Store.me(); const h = location.hash;
-    if (!U && h !== "#login") { location.replace("#login"); return; }
-    if (U && h === "#login") { location.replace("#home"); return; }
+    if (!U && PROTECTED.includes(h)) { returnTo = h; location.replace("#login"); return; }
+    if (U && h === "#login") { const to = returnTo || "#home"; returnTo = null; location.replace(to); return; }
     const p = PAGES[h];
-    ["auth", "prof", "hist", "tasks"].forEach(id => $(id).classList.toggle("hide", id !== p));
+    ["prof", "hist", "tasks"].forEach(id => $(id).classList.toggle("hide", id !== p));
     if (p) { $("home").classList.add("hide"); $("try").classList.add("hide"); }
+    setAuth(h === "#login");
     document.body.classList.toggle("lg", !!U);
     $("nh").classList.toggle("on", !p && h !== "#try"); $("nt").classList.toggle("on", h === "#try");
     $("nhi").classList.toggle("on", h === "#history"); $("npr").classList.toggle("on", h === "#profile"); $("ntk").classList.toggle("on", h === "#tasks");
-    if (p === "auth") setMode(mode); if (p === "prof") renderProf(); if (p === "hist") renderHist(); if (p === "tasks") renderTasks();
+    if (p === "prof") renderProf(); if (p === "hist") renderHist(); if (p === "tasks") renderTasks(true);
     window.dispatchEvent(new Event("resize")); window.dispatchEvent(new Event("scroll"));
   }
   document.addEventListener("click", e => {
-    const a = e.target.closest('a[href="#home"],a[href="#try"]');
-    if (a && PAGES[location.hash]) { e.preventDefault(); e.stopPropagation(); location.hash = a.getAttribute("href"); }
+    const a = e.target.closest('a[href="#home"],a[href="#try"],a[href="#history"],a[href="#tasks"],a[href="#profile"],a[href="#login"]'); if (!a) return;
+    const h = a.getAttribute("href");
+    if (h === "#login") { returnTo = null; return; }
+    if (!Store.me() && PROTECTED.includes(h)) { e.preventDefault(); e.stopPropagation(); returnTo = h; location.hash = "#login"; return; }
+    if ((h === "#home" || h === "#try") && (PAGES[location.hash] || location.hash === "#login")) { e.preventDefault(); e.stopPropagation(); location.hash = h; }
   }, true);
   addEventListener("hashchange", gate); addEventListener("storage", gate);
   if (U) $("lang").value = U.lang || "en";
