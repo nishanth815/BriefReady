@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — BriefReady</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Apply saved theme immediately before first paint to avoid white flash -->
+  <script>
+    (function () {
+      var THEME_KEYS = ['theme', 'darkMode', 'briefready_theme', 'briefready-theme', 'color-theme'];
+      var detected = null;
+
+      try {
+        for (var i = 0; i < THEME_KEYS.length; i++) {
+          var val = localStorage.getItem(THEME_KEYS[i]);
+          if (val === 'dark' || val === 'true') {
+            detected = 'dark';
+            break;
+          }
+          if (val === 'light' || val === 'false') {
+            detected = 'light';
+            break;
+          }
+        }
+        // Fallback: scan any other localStorage key containing "theme" or "dark"
+        if (!detected) {
+          for (var j = 0; j < localStorage.length; j++) {
+            var k = localStorage.key(j);
+            if (k && /theme|dark/i.test(k)) {
+              var v = localStorage.getItem(k);
+              if (v === 'dark' || v === 'true') { detected = 'dark'; break; }
+              if (v === 'light' || v === 'false') { detected = 'light'; break; }
+            }
+          }
+        }
+      } catch (e) {}
+
+      if (!detected && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        detected = 'dark';
+      }
+
+      if (detected === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-subtle: #fafafa;
+      --text-primary: #0f1115;
+      --text-body: #27272a;
+      --text-secondary: #525866;
+      --brand-red: #d32f2f;
+      --brand-red-hover: #b71c1c;
+      --brand-red-soft: #fdecea;
+      --pill-bg: #fffafa;
+      --card-border: #18181b;
+      --border-light: #e4e4e7;
+      --code-bg: #f4f4f5;
+      --green-bg: rgba(167, 243, 208, 0.55);
+      --green-solid: #a7f3d0;
+      --green-border: #10b981;
+      --amber: #f59e0b;
+    }
+
+    html.dark {
+      --bg: #0c0c0d;
+      --surface: #131316;
+      --surface-subtle: #18181c;
+      --text-primary: #ffffff;
+      --text-body: #d4d4d8;
+      --text-secondary: #9ca3af;
+      --brand-red: #ff5252;
+      --brand-red-hover: #ff3838;
+      --brand-red-soft: rgba(255, 82, 82, 0.14);
+      --pill-bg: rgba(255, 82, 82, 0.08);
+      --card-border: #2e2e34;
+      --border-light: #232329;
+      --code-bg: #1e1e24;
+      --green-bg: rgba(16, 185, 129, 0.22);
+      --green-solid: #10b981;
+      --green-border: #10b981;
+      --amber: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border-light);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      text-decoration: none;
+    }
+
+    .logo .brief {
+      color: var(--text-primary);
+    }
+
+    .logo .ready {
+      color: var(--brand-red);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding-bottom: 4px;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--brand-red);
+    }
+
+    .nav-links a.active {
+      border-bottom: 2px solid var(--brand-red);
+      font-weight: 600;
+    }
+
+    /* Pill Theme Switch matching BriefReady main site */
+    .theme-switch {
+      position: relative;
+      width: 52px;
+      height: 28px;
+      border-radius: 999px;
+      border: none;
+      padding: 3px;
+      background-color: #dcd8d8;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    html.dark .theme-switch {
+      background-color: #ff5252;
+    }
+
+    .theme-knob {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translateX(0);
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.25s ease;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    html.dark .theme-knob {
+      transform: translateX(24px);
+      background-color: #16161a;
+    }
+
+    .icon-sun {
+      display: block;
+    }
+
+    .icon-moon {
+      display: none;
+    }
+
+    html.dark .icon-sun {
+      display: none;
+    }
+
+    html.dark .icon-moon {
+      display: block;
+    }
+
+    .hero {
+      max-width: 820px;
+      margin: 56px auto 36px;
+      padding: 0 24px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+    }
+
+    .hero h1 .arrow-line {
+      display: block;
+      color: var(--brand-red);
+      margin-top: 4px;
+    }
+
+    .hero h1 .arrow {
+      color: var(--text-primary);
+      margin-right: 6px;
+      font-weight: 700;
+    }
+
+    .hero p {
+      margin: 18px auto 0;
+      max-width: 580px;
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+    }
+
+    .effective-pill {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 4px 12px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--brand-red);
+      border: 1px dashed var(--brand-red);
+      border-radius: 6px;
+      background: var(--pill-bg);
+    }
+
+    .card-wrapper {
+      max-width: 820px;
+      margin: 0 auto 72px;
+      padding: 0 24px;
+    }
+
+    .policy-card {
+      background: var(--surface);
+      border: 1.5px solid var(--card-border);
+      border-radius: 16px;
+      padding: 36px 40px;
+      box-shadow: 6px 6px 0px var(--brand-red-soft);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      padding-bottom: 18px;
+      margin-bottom: 28px;
+      border-bottom: 1px dashed var(--border-light);
+    }
+
+    .status-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 30px;
+      padding: 14px 16px;
+      background: var(--surface-subtle);
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      font-size: 0.88rem;
+      color: var(--text-body);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-confirmed {
+      display: inline-block;
+      width: 22px;
+      height: 12px;
+      background: var(--green-solid);
+      border-bottom: 2px solid var(--green-border);
+      border-radius: 3px;
+    }
+
+    .badge-unclear {
+      color: var(--amber);
+      font-weight: 700;
+      text-decoration: underline wavy var(--amber);
+      text-underline-offset: 3px;
+    }
+
+    .badge-missing {
+      padding: 1px 7px;
+      border: 1px dashed var(--brand-red);
+      color: var(--brand-red);
+      border-radius: 5px;
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    section {
+      margin-bottom: 28px;
+    }
+
+    section:last-of-type {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h2 .num {
+      color: var(--brand-red);
+      font-weight: 800;
+    }
+
+    p {
+      color: var(--text-body);
+      font-size: 0.97rem;
+      margin-bottom: 10px;
+    }
+
+    ul {
+      margin: 8px 0 12px 20px;
+      color: var(--text-body);
+      font-size: 0.96rem;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    code {
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.88em;
+      color: var(--text-primary);
+    }
+
+    .highlight-confirmed {
+      background: var(--green-bg);
+      border-bottom: 2px solid var(--green-border);
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .card-footer-actions {
+      margin-top: 32px;
+      padding-top: 22px;
+      border-top: 1px dashed var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--brand-red);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 11px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--brand-red-hover);
+    }
+
+    .contact-link {
+      color: var(--brand-red);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      border-top: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 600px) {
+      .policy-card {
+        padding: 24px 20px;
+      }
+      .nav-right,
+      .nav-links {
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="CodeAstra%20BriefReady.html#home" class="logo">
+        <span class="brief">Brief</span><span class="ready">Ready</span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="CodeAstra%20BriefReady.html#home">Home</a>
+          <a href="CodeAstra%20BriefReady.html#try">BriefChat</a>
+          <a href="privacy.html" class="active">Privacy</a>
+        </nav>
+        <button
+          id="themeToggle"
+          class="theme-switch"
+          type="button"
+          aria-label="Toggle dark mode"
+          title="Switch light / dark theme"
+        >
+          <span class="theme-knob">
+            <!-- Sun Icon (Light Mode) -->
+            <svg class="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="5.5" fill="#FACC15" stroke="#F97316" stroke-width="1.8" />
+              <g stroke="#F97316" stroke-width="2" stroke-linecap="round">
+                <line x1="12" y1="2" x2="12" y2="4" />
+                <line x1="12" y1="20" x2="12" y2="22" />
+                <line x1="2" y1="12" x2="4" y2="12" />
+                <line x1="20" y1="12" x2="22" y2="12" />
+                <line x1="4.93" y1="4.93" x2="6.34" y2="6.34" />
+                <line x1="17.66" y1="17.66" x2="19.07" y2="19.07" />
+                <line x1="19.07" y1="4.93" x2="17.66" y2="6.34" />
+                <line x1="6.34" y1="17.66" x2="4.93" y2="19.07" />
+              </g>
+            </svg>
+            <!-- Crescent Moon Icon (Dark Mode) -->
+            <svg class="icon-moon" width="13" height="13" viewBox="0 0 24 24" fill="#FACC15" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>
+        Your data &amp; privacy
+        <span class="arrow-line"><span class="arrow">&rarr;</span> Clear, Transparent Policy</span>
+      </h1>
+      <p>
+        How BriefReady collects, uses, and protects your information when you sign in and turn client requests into project briefs.
+      </p>
+      <span class="effective-pill">Effective Date: December 14, 2026</span>
+    </div>
+
+    <div class="card-wrapper">
+      <div class="policy-card">
+        <div class="card-meta">
+          <span>Privacy Policy &bull; BriefReady</span>
+          <span>Google OAuth &amp; Workspace Data</span>
+        </div>
+
+        <div class="status-legend">
+          <div class="legend-item">
+            <span class="badge-confirmed"></span>
+            <span><strong>Collected</strong> Only essential account &amp; brief data</span>
+          </div>
+          <div class="legend-item">
+            <span class="badge-unclear">Never sold</span>
+            <span>Zero third-party ad sharing</span>
+          </div>
+          <div class="legend-item">
+            <span class="badge-missing">Full control</span>
+            <span>Delete your data anytime</span>
+          </div>
+        </div>
+
+        <section>
+          <h2><span class="num">01.</span> Information We Collect</h2>
+          <p>
+            When you use <strong>BriefReady</strong> (available at <code>briefready-frontend-henna.vercel.app</code>), we collect only the information required to operate the service:
+          </p>
+          <ul>
+            <li><strong>Google Account Profile Data:</strong> When you sign in using Google OAuth, we receive your <span class="highlight-confirmed">name, email address, and profile picture</span> from Google.</li>
+            <li><strong>Workspace Content:</strong> Project briefs, client request text, and generated clarification questions that you submit or save inside your account.</li>
+            <li><strong>Basic Technical Logs:</strong> Standard request metadata (such as browser type and timestamps) needed to keep the service secure and reliable.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2><span class="num">02.</span> How We Use Your Information</h2>
+          <p>We use your information strictly to provide and improve BriefReady:</p>
+          <ul>
+            <li>Authenticate your identity and maintain your signed-in session.</li>
+            <li>Analyze client messages and generate structured project briefs and follow-up questions.</li>
+            <li>Save and display your workspace history across sessions.</li>
+          </ul>
+          <p>
+            We <span class="highlight-confirmed">do not sell, rent, or trade</span> your personal data or submitted client briefs to third parties or advertisers.
+          </p>
+        </section>
+
+        <section>
+          <h2><span class="num">03.</span> Third-Party Services &amp; AI Processing</h2>
+          <p>
+            BriefReady relies on trusted infrastructure providers to deliver core functionality:
+          </p>
+          <ul>
+            <li><strong>Google Identity / OAuth:</strong> Used for secure sign-in. Your use of Google Sign-In is also governed by the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="contact-link">Google Privacy Policy</a>.</li>
+            <li><strong>Hosting &amp; AI Inference:</strong> Brief inputs are processed solely to generate your requested brief output and are not used to train public third-party advertising profiles.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2><span class="num">04.</span> Data Retention &amp; Deletion</h2>
+          <p>
+            We retain your account details and saved briefs only for as long as your account remains active. You may request complete deletion of your account and all associated data at any time by contacting us.
+          </p>
+        </section>
+
+        <section>
+          <h2><span class="num">05.</span> Contact &amp; Data Requests</h2>
+          <p>
+            For privacy questions, data access, or account deletion requests, email us at:
+            <a href="mailto:support@briefready.app" class="contact-link">support@briefready.app</a>
+          </p>
+        </section>
+
+        <div class="card-footer-actions">
+          <a href="CodeAstra%20BriefReady.html#home" class="btn-primary">&larr; Back to BriefReady</a>
+          <span style="font-size: 0.85rem; color: var(--text-secondary);">Last updated: December 14, 2026</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 BriefReady. All rights reserved. &bull; <a href="/privacy.html" class="contact-link">Privacy Policy</a>
+  </footer>
+
+  <script>
+    (function () {
+      var toggleBtn = document.getElementById('themeToggle');
+      var root = document.documentElement;
+
+      function applyTheme(isDark) {
+        if (isDark) {
+          root.classList.add('dark');
+          root.setAttribute('data-theme', 'dark');
+          toggleBtn.setAttribute('aria-pressed', 'true');
+        } else {
+          root.classList.remove('dark');
+          root.setAttribute('data-theme', 'light');
+          toggleBtn.setAttribute('aria-pressed', 'false');
+        }
+      }
+
+      function persistTheme(isDark) {
+        var mode = isDark ? 'dark' : 'light';
+        try {
+          localStorage.setItem('theme', mode);
+          localStorage.setItem('briefready_theme', mode);
+          localStorage.setItem('darkMode', isDark ? 'true' : 'false');
+        } catch (e) {}
+      }
+
+      // Initialize aria state
+      applyTheme(root.classList.contains('dark'));
+
+      toggleBtn.addEventListener('click', function () {
+        var nextIsDark = !root.classList.contains('dark');
+        applyTheme(nextIsDark);
+        persistTheme(nextIsDark);
+      });
+
+      // Keep synced if changed in another tab
+      window.addEventListener('storage', function (e) {
+        if (e.key && /theme|dark/i.test(e.key)) {
+          var isDark = e.newValue === 'dark' || e.newValue === 'true';
+          applyTheme(isDark);
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
